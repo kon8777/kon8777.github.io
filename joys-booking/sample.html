@@ -294,6 +294,7 @@
   const HOUSE_NAME = { renji: "レンジフード（フィルター型）", propeller: "レンジフード（プロペラ型）", bath: "浴室クリーニング", toilet: "トイレクリーニング" };
   const state = { normal: 0, souji: 0, koukin: 0, shitsugai: 0, drain: 0, kosho: 0, renji: 0, propeller: 0, bath: 0, toilet: 0 };
   const yen = n => n.toLocaleString("ja-JP") + "円";
+  const fmtTime = min => { const h = Math.floor(min / 60), m = min % 60; return h ? `約${h}時間${m ? m + "分" : ""}` : `約${m}分`; };
   // 選べない枠（JOYsスケジュールの色分けに基づく：水色で文字なしの枠だけ予約可。2026-11-13時点の11月分）
   const ALL3 = ["8〜9時到着", "12〜14時到着", "15〜18時到着"];
   const BLOCKED = {
@@ -401,7 +402,10 @@
     for (const k in OPT) optTotal += OPT[k] * state[k];
     let houseTotal = 0;
     for (const k in HOUSE) houseTotal += HOUSE[k] * state[k];
-    return { u, base, soujiAdd, optTotal, houseTotal, total: base + soujiAdd + optTotal + houseTotal };
+    // 作業時間の目安（分）：通常90／お掃除機能付き120／室外機20／レンジフード・プロペラ・浴室120／トイレ60
+    const timeMin = state.normal * 90 + state.souji * 120 + state.shitsugai * 20
+      + state.renji * 120 + state.propeller * 120 + state.bath * 120 + state.toilet * 60;
+    return { u, base, soujiAdd, optTotal, houseTotal, timeMin, total: base + soujiAdd + optTotal + houseTotal };
   }
 
   function render() {
@@ -425,6 +429,7 @@
       }
       for (const k in HOUSE) if (state[k]) html += `<div class="line"><span>${HOUSE_NAME[k]}（${state[k]}）</span><span>${yen(HOUSE[k] * state[k])}</span></div>`;
       html += `<div class="line grand"><span>合計（税込）</span><span>${yen(c.total)}</span></div>`;
+      if (c.timeMin) html += `<div class="line"><span>作業時間の目安</span><span>${fmtTime(c.timeMin)}</span></div>`;
       bd.innerHTML = html;
     }
     document.getElementById("totalTop").textContent = yen(c.total);
@@ -563,6 +568,7 @@
     }
     for (const k in HOUSE) if (state[k]) html += `<div class="line"><span>${HOUSE_NAME[k]}（${state[k]}）</span><span>${yen(HOUSE[k] * state[k])}</span></div>`;
     html += `<div class="line grand"><span>合計（税込）</span><span>${yen(c.total)}</span></div>`;
+    if (c.timeMin) html += `<div class="line"><span>作業時間の目安</span><span>${fmtTime(c.timeMin)}</span></div>`;
     document.getElementById("confirmBreakdown").innerHTML = html;
 
     const items = [
@@ -717,7 +723,7 @@
         return;
       }
       // 2回目の質問
-      await botSay("お手数をお掛けしますが、ご予約フォームへのご入力をお願いできますでしょうか？ 台数とオプションを選ぶと、料金がその場で分かります。");
+      await botSay("お手数をお掛けしますが、ご予約フォームへのご入力をお願いできますでしょうか？ ご希望のメニューを選ぶと、料金がその場で分かります。");
       showYesNo(async (isYes2) => {
         chatActions.innerHTML = "";
         addBubble(isYes2 ? "はい" : "いいえ", "me");
