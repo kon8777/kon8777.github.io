@@ -429,7 +429,10 @@
       }
       for (const k in HOUSE) if (state[k]) html += `<div class="line"><span>${HOUSE_NAME[k]}（${state[k]}）</span><span>${yen(HOUSE[k] * state[k])}</span></div>`;
       html += `<div class="line grand"><span>合計（税込）</span><span>${yen(c.total)}</span></div>`;
-      if (c.timeMin) html += `<div class="line"><span>作業時間の目安</span><span>${fmtTime(c.timeMin)}</span></div>`;
+      if (c.timeMin) {
+        html += `<div class="line"><span>作業時間の目安</span><span>${fmtTime(c.timeMin)}</span></div>`;
+        html += `<div style="font-size:12px;color:#6b7a77;padding-top:2px;">※作業時間は目安です。汚れ具合や作業環境によって前後します。</div>`;
+      }
       bd.innerHTML = html;
     }
     document.getElementById("totalTop").textContent = yen(c.total);
@@ -568,7 +571,10 @@
     }
     for (const k in HOUSE) if (state[k]) html += `<div class="line"><span>${HOUSE_NAME[k]}（${state[k]}）</span><span>${yen(HOUSE[k] * state[k])}</span></div>`;
     html += `<div class="line grand"><span>合計（税込）</span><span>${yen(c.total)}</span></div>`;
-    if (c.timeMin) html += `<div class="line"><span>作業時間の目安</span><span>${fmtTime(c.timeMin)}</span></div>`;
+    if (c.timeMin) {
+        html += `<div class="line"><span>作業時間の目安</span><span>${fmtTime(c.timeMin)}</span></div>`;
+        html += `<div style="font-size:12px;color:#6b7a77;padding-top:2px;">※作業時間は目安です。汚れ具合や作業環境によって前後します。</div>`;
+      }
     document.getElementById("confirmBreakdown").innerHTML = html;
 
     const items = [
