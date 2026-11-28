@@ -332,6 +332,8 @@
     return arr.length ? arr : [[2026, 11], [2026, 12]];
   }
   function openSlots(ds) { const b = BLOCKED[ds] || []; return SLOT_LIST.filter(s => !b.includes(s)); }
+  // 作業時間が6時間以上のご注文は、到着は「8〜9時到着」の枠のみ
+  function slotAllowed(slot) { return calc().timeMin < 360 || slot === "8〜9時到着"; }
   function dayOpen(ds) { return ds >= todayStr && openSlots(ds).length > 0; }
   function renderPicker(n) {
     const w = wishes[n];
@@ -364,7 +366,7 @@
         cell.className = "wp-day " + (open ? "open" : "shut") + (w.date === ds ? " sel" : "");
         if (open) cell.addEventListener("click", () => {
           w.date = ds;
-          if (w.slot && !openSlots(ds).includes(w.slot)) w.slot = "";
+          if (w.slot && (!openSlots(ds).includes(w.slot) || !slotAllowed(w.slot))) w.slot = "";
           renderPicker(n);
           document.querySelector("#wp" + n + " .wp-panel").classList.remove("hidden");
         });
@@ -377,7 +379,7 @@
       for (const s of SLOT_LIST) {
         const b = document.createElement("button");
         b.type = "button"; b.textContent = s;
-        const open = openSlots(w.date).includes(s);
+        const open = openSlots(w.date).includes(s) && slotAllowed(s);
         b.className = "wp-slot" + (open ? "" : " shut") + (w.slot === s ? " sel" : "");
         if (open) b.addEventListener("click", () => { w.slot = s; renderPicker(n); });
         slots.appendChild(b);
@@ -432,10 +434,12 @@
       if (c.timeMin) {
         html += `<div class="line"><span>作業時間の目安</span><span>${fmtTime(c.timeMin)}</span></div>`;
         html += `<div style="font-size:12px;color:#6b7a77;padding-top:2px;">※作業時間は目安です。汚れ具合や作業環境によって前後します。</div>`;
+        if (c.timeMin >= 360) html += `<div style="font-size:12px;color:#dc2626;padding-top:2px;">※6時間以上の作業のため、到着は8〜9時の枠のみとなります。</div>`;
       }
       bd.innerHTML = html;
     }
     document.getElementById("totalTop").textContent = yen(c.total);
+    if (typeof renderPicker === "function") { renderPicker(1); renderPicker(2); renderPicker(3); }
   }
 
   document.querySelectorAll(".counter button").forEach(btn => {
@@ -559,6 +563,7 @@
     else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val("f-email"))) errors.push("メールアドレスの形式をご確認ください。");
     if (!val("f-address")) errors.push("ご住所を入力してください。");
     if (!wishes[1].date || !wishes[1].slot) errors.push("第1希望の日時と時間枠を選んでください。");
+    if (calc().timeMin >= 360 && [1, 2, 3].some(n => wishes[n].slot && wishes[n].slot !== "8〜9時到着")) errors.push("6時間以上の作業のため、到着は8〜9時の枠のみとなります。");
     document.getElementById("error").textContent = errors.join("\n");
     if (errors.length) { window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" }); return; }
 
