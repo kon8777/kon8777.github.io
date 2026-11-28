@@ -104,6 +104,11 @@
         menu: "レンジフード（フィルター型） 1台、浴室 1か所", total: "25,000円", pay: "現金", parking: "あり", pet: "なし" };
       document.getElementById("demoBadge").style.display = "inline-block";
     }
+    if (params.get("test") === "3" && !bk) {
+      bk = { name: "山田 花子", wish1: "12月10日（木）8〜9時頃到着の枠", wish2: "", wish3: "",
+        menu: "エアコン 通常タイプ 1台、お掃除機能付き 1台、レンジフード（フィルター型） 1台、浴室 1か所", total: "48,700円", pay: "現金", parking: "あり", pet: "なし" };
+      document.getElementById("demoBadge").style.display = "inline-block";
+    }
   }
 
   const sumBox = document.getElementById("summaryBox");
