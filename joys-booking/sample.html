@@ -127,7 +127,7 @@
   <!-- 入力画面 -->
   <div id="viewInput" class="hidden">
     <section>
-      <h2>1. 台数とオプション</h2>
+      <h2>エアコンクリーニング</h2>
       <div class="row">
         <div><div class="name">通常タイプ</div><div class="sub">1台 8,800円〜（台数が多いほど1台あたりがお得）</div></div>
         <div class="counter"><button data-key="normal" data-d="-1">−</button><span class="num" id="n-normal">0</span><button data-key="normal" data-d="1">＋</button></div>
@@ -154,7 +154,7 @@
         <div class="counter"><button data-key="kosho" data-d="-1">−</button><span class="num" id="n-kosho">0</span><button data-key="kosho" data-d="1">＋</button></div>
       </div>
             <h2 style="margin-top:18px;">ハウスクリーニング</h2>
-      <p style="font-size:13px;color:#b45309;margin:0 0 4px;">口コミを集める間のキャンペーン価格です（エアコンと同日の作業になります）。</p>
+      <p id="campaignNote" style="font-size:13px;color:#dc2626;margin:0 0 4px;">※キャンペーン価格は11月末日までのご注文の方に限ります</p>
       <div class="row">
         <div><div class="name">レンジフード（フィルター型）</div><div class="sub">通常 <s>15,000円</s> → キャンペーン 12,000円／台</div></div>
         <div class="counter"><button data-key="renji" data-d="-1">−</button><span class="num" id="n-renji">0</span><button data-key="renji" data-d="1">＋</button></div>
@@ -728,6 +728,18 @@
 
   renderPicker(1); renderPicker(2); renderPicker(3);
   render();
+
+  // キャンペーンの案内文（月が変わると自動で切り替わります。2027年2月15日まで）
+  (function () {
+    const el = document.getElementById("campaignNote");
+    if (!el) return;
+    const now = new Date();
+    const y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate();
+    let txt = "";
+    if (y < 2027 || (y === 2027 && m === 1)) txt = `※キャンペーン価格は${m}月末日までのご注文の方に限ります`;
+    else if (y === 2027 && m === 2 && d <= 15) txt = "※キャンペーン価格は2月15日までのご注文の方に限ります";
+    if (txt) el.textContent = txt; else el.style.display = "none";
+  })();
 
   // スケジュール表から最新の空き状況を取得する（取れたらカレンダーを描き直す。取れなければ上の内蔵データのまま）
   window.__joysAvail = function (data) {
