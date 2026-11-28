@@ -220,7 +220,7 @@
       <label class="f">写真の添付</label>
       <label class="photobtn" for="f-photo">📷 写真を添付する</label>
       <input type="file" id="f-photo" accept="image/*" multiple style="display:none">
-      <p style="font-size:13px;color:#6b7a77;margin:6px 0 0;">型番が分からない方は、室内機の側面や下側にあるシールの写真を添付いただけると助かります（5枚まで）。富士通製の方は、対応確認のため添付をお願いします。ハウスクリーニングをご希望の方は、レンジフード・浴室・トイレの写真を添付いただけると、汚れの具合が分かり、当日の作業がスムーズです（下の写真が例です）。</p>
+      <p style="font-size:13px;color:#6b7a77;margin:6px 0 0;">型番が分からない方は、室内機の側面や下側にあるシールの写真を添付いただけると助かります（10枚まで）。富士通製の方は、対応確認のため添付をお願いします。ハウスクリーニングをご希望の方は、レンジフード・浴室・トイレの写真を添付いただけると、汚れの具合が分かり、当日の作業がスムーズです（下の写真が例です）。</p>
             <div class="guidebox">
         <p class="guide-t">シールの場所と撮り方</p>
         <div class="guide-wrap">
@@ -511,7 +511,7 @@
 
   // 写真：選んだらプレビュー表示、送信時に小さいサイズに変換して送る
   const photoInput = document.getElementById("f-photo");
-  function photoFiles() { return [...photoInput.files].slice(0, 5); }
+  function photoFiles() { return [...photoInput.files].slice(0, 10); }
   photoInput.addEventListener("change", () => {
     const box = document.getElementById("photoPreviews");
     box.innerHTML = "";
