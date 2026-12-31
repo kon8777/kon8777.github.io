@@ -128,11 +128,11 @@
     <section>
       <h2>エアコンクリーニング</h2>
       <div class="row">
-        <div><div class="name">通常タイプ</div><div class="sub">1台 8,800円〜（台数が多いほど1台あたりがお得）</div></div>
+        <div><div class="name">通常タイプ</div><div class="sub">創業記念キャンペーン（1月・2月ご予約分限定）通常 <s>8,800円</s> → 7,500円／台（何台でも）</div></div>
         <div class="counter"><button data-key="normal" data-d="-1">−</button><span class="num" id="n-normal">0</span><button data-key="normal" data-d="1">＋</button></div>
       </div>
       <div class="row">
-        <div><div class="name">お掃除機能付き</div><div class="sub">通常料金に +6,500円／台</div></div>
+        <div><div class="name">お掃除機能付き</div><div class="sub">キャンペーン料金に +6,500円／台（1台14,000円）</div></div>
         <div class="counter"><button data-key="souji" data-d="-1">−</button><span class="num" id="n-souji">0</span><button data-key="souji" data-d="1">＋</button></div>
       </div>
       <div class="note" id="unitNote"></div>
@@ -153,7 +153,7 @@
         <div class="counter"><button data-key="kosho" data-d="-1">−</button><span class="num" id="n-kosho">0</span><button data-key="kosho" data-d="1">＋</button></div>
       </div>
             <h2 style="margin-top:18px;">ハウスクリーニング</h2>
-      <p id="campaignNote" style="font-size:13px;color:#dc2626;margin:0 0 4px;">※キャンペーン価格は11月末日までのご注文の方に限ります</p>
+      <p id="campaignNote" style="font-size:13px;color:#dc2626;margin:0 0 4px;">※創業記念キャンペーン｜1月・2月ご予約分限定</p>
       <div class="row">
         <div><div class="name">レンジフード（フィルター型）</div><div class="sub">通常 <s>15,000円</s> → キャンペーン 12,000円／台</div></div>
         <div class="counter"><button data-key="renji" data-d="-1">−</button><span class="num" id="n-renji">0</span><button data-key="renji" data-d="1">＋</button></div>
@@ -285,7 +285,7 @@
 
 <script>
   // LP価格（2026-11-16改定後）。基本料金は「通常＋お掃除の合計台数」で決まる
-  const BASE = {0:0, 1:8800, 2:17200, 3:24900, 4:33200, 5:41500};
+  const BASE = {0:0, 1:7500, 2:15000, 3:22500, 4:30000, 5:37500}; // 創業記念キャンペーン 2027年1・2月（通常: 1:8800,2:17200,3:24900,4:33200,5:41500）
   const SOUJI_ADD = 6500;
   const OPT = { koukin: 1500, shitsugai: 3000, drain: 2500, kosho: 3000 };
   const OPT_NAME = { koukin: "抗菌コート（ナノソルCC）", shitsugai: "室外機洗浄", drain: "ドレンホース洗浄", kosho: "高所作業（2.3m以上）" };
@@ -701,8 +701,8 @@
   }
   function showMenu() {
     const menus = [
-      ["normal", "エアコンクリーニング／通常タイプ", "8,800円〜（税込）"],
-      ["souji", "エアコンクリーニング／お掃除機能付き", "15,300円〜（税込）"],
+      ["normal", "エアコンクリーニング／通常タイプ", "創業記念キャンペーン 7,500円／台（通常8,800円・税込）"],
+      ["souji", "エアコンクリーニング／お掃除機能付き", "創業記念キャンペーン 14,000円〜（通常15,300円・税込）"],
       ["renji", "レンジフード（フィルター型）", "通常15,000円 → キャンペーン 12,000円（税込）"],
       ["propeller", "レンジフード（プロペラ型）", "通常12,000円 → キャンペーン 9,000円（税込）"],
       ["bath", "浴室クリーニング", "通常16,000円 → キャンペーン 13,000円（税込）"],
@@ -763,8 +763,7 @@
     const now = new Date();
     const y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate();
     let txt = "";
-    if (y < 2027 || (y === 2027 && m === 1)) txt = `※キャンペーン価格は${m}月末日までのご注文の方に限ります`;
-    else if (y === 2027 && m === 2 && d <= 15) txt = "※キャンペーン価格は2月15日までのご注文の方に限ります";
+    if (y === 2026 && m === 12 || (y === 2027 && m <= 2)) txt = "※創業記念キャンペーン｜1月・2月ご予約分限定";
     if (txt) el.textContent = txt; else el.style.display = "none";
   })();
 
