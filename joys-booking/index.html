@@ -108,7 +108,7 @@
   <p>ご予約・料金シミュレーター</p>
   <div style="margin:12px auto 2px;max-width:560px;background:linear-gradient(135deg,#f97316,#ea580c);color:#fff;border-radius:14px;padding:14px 16px;text-align:center;box-shadow:0 6px 18px rgba(234,88,12,.35);">
     <div style="font-size:22px;font-weight:800;letter-spacing:.04em;">🎉 創業記念キャンペーン 🎉</div>
-    <div style="font-size:15px;font-weight:700;margin-top:4px;">1月・2月ご予約分限定｜エアコン通常タイプ 1台7,500円</div>
+    <div style="font-size:15px;font-weight:700;margin-top:4px;">1月・2月ご予約分限定｜エアコン通常タイプ 1台7,200円</div>
     <div style="font-size:13px;margin-top:2px;">2台目以降は1台7,000円の複数台割引あり！</div>
     <div style="font-size:14px;font-weight:700;margin-top:8px;background:rgba(255,255,255,.18);border-radius:10px;padding:8px 10px;line-height:1.7;">レンジフード 12,000円〜｜浴室 13,000円｜トイレ 8,000円<br><span style="font-size:12px;font-weight:600;">ハウスクリーニングもキャンペーン価格です</span></div>
   </div>
@@ -135,11 +135,11 @@
       <h2>エアコンクリーニング</h2>
       <p style="font-size:13px;color:#dc2626;margin:0 0 4px;">※創業記念キャンペーン｜1月・2月ご予約分限定</p>
       <div class="row">
-        <div><div class="name">通常タイプ</div><div class="sub">創業記念キャンペーン 通常 <s>8,800円</s> → 1台7,500円／2台目以降は複数台割引で1台7,000円</div></div>
+        <div><div class="name">通常タイプ</div><div class="sub">創業記念キャンペーン 通常 <s>8,800円</s> → 1台7,200円／2台目以降は複数台割引で1台7,000円</div></div>
         <div class="counter"><button data-key="normal" data-d="-1">−</button><span class="num" id="n-normal">0</span><button data-key="normal" data-d="1">＋</button></div>
       </div>
       <div class="row">
-        <div><div class="name">お掃除機能付き</div><div class="sub">キャンペーン料金に +6,500円／台（1台14,000円）</div></div>
+        <div><div class="name">お掃除機能付き</div><div class="sub">キャンペーン料金に +6,500円／台（1台13,700円）</div></div>
         <div class="counter"><button data-key="souji" data-d="-1">−</button><span class="num" id="n-souji">0</span><button data-key="souji" data-d="1">＋</button></div>
       </div>
       <div class="note" id="unitNote"></div>
@@ -292,7 +292,7 @@
 
 <script>
   // LP価格（2026-11-16改定後）。基本料金は「通常＋お掃除の合計台数」で決まる
-  const BASE = {0:0, 1:7500, 2:14500, 3:21500, 4:28500, 5:35500}; // 創業記念キャンペーン 2027年1・2月 1台目7500円・2台目以降7000円（通常: 1:8800,2:17200,3:24900,4:33200,5:41500）
+  const BASE = {0:0, 1:7200, 2:14200, 3:21200, 4:28200, 5:35200}; // 創業記念キャンペーン 2027年1・2月 1台目7200円・2台目以降7000円（通常: 1:8800,2:17200,3:24900,4:33200,5:41500）
   const SOUJI_ADD = 6500;
   const OPT = { koukin: 1500, shitsugai: 3000, drain: 2500, kosho: 3000 };
   const OPT_NAME = { koukin: "抗菌コート（ナノソルCC）", shitsugai: "室外機洗浄", drain: "ドレンホース洗浄", kosho: "高所作業（2.3m以上）" };
@@ -708,8 +708,8 @@
   }
   function showMenu() {
     const menus = [
-      ["normal", "エアコンクリーニング／通常タイプ", "創業記念キャンペーン 1台7,500円・2台目以降7,000円（通常8,800円・税込）"],
-      ["souji", "エアコンクリーニング／お掃除機能付き", "創業記念キャンペーン 14,000円〜（通常15,300円・税込）"],
+      ["normal", "エアコンクリーニング／通常タイプ", "創業記念キャンペーン 1台7,200円・2台目以降7,000円（通常8,800円・税込）"],
+      ["souji", "エアコンクリーニング／お掃除機能付き", "創業記念キャンペーン 13,700円〜（通常15,300円・税込）"],
       ["renji", "レンジフード（フィルター型）", "通常15,000円 → キャンペーン 12,000円（税込）"],
       ["propeller", "レンジフード（プロペラ型）", "通常12,000円 → キャンペーン 9,000円（税込）"],
       ["bath", "浴室クリーニング", "通常16,000円 → キャンペーン 13,000円（税込）"],
